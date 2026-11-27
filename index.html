@@ -1,277 +1,115 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodHub 2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-html {
-    scroll-behavior: smooth;
-}
+    <header>
+        <a href="#home" class="logo">🍊 FoodHub<span>2.0</span></a>
 
-body {
-    font-family: Arial, sans-serif;
-    background: #fff8ed;
-    color: #432b1d;
-    line-height: 1.6;
-}
+        <nav id="navbar">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#offers">Offers</a>
+            <a href="#reviews">Reviews</a>
+        </nav>
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 7%;
-    background: white;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    box-shadow: 0 2px 10px #0000000a;
-}
+        <div class="header-buttons">
+            <button id="cartButton">🛒 Cart <span id="cartCount">0</span></button>
+            <button id="menuToggle" class="menu-toggle">☰</button>
+        </div>
+    </header>
 
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #5c2e16;
-    text-decoration: none;
-}
+    <main>
 
-.logo span {
-    color: #ff941f;
-    font-size: 15px;
-}
+        <!-- HOME SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="tagline">DELICIOUS FOOD, DELIVERED FAST</p>
 
-nav {
-    display: flex;
-    gap: 30px;
-}
+                <h1>Good food.<br><span>Good mood.</span></h1>
 
-nav a {
-    text-decoration: none;
-    color: #5c2e16;
-    font-weight: bold;
-}
+                <p class="description">
+                    Discover your favourite meals from the best kitchens.
+                    Freshly prepared and delivered to your doorstep.
+                </p>
 
-nav a:hover {
-    color: #ff941f;
-}
+                <a href="#menu" class="main-btn">Explore Menu →</a>
 
-.header-buttons {
-    display: flex;
-    gap: 10px;
-}
+                <div class="stats">
+                    <div><h3>4.8★</h3><p>Customer Rating</p></div>
+                    <div><h3>30 min</h3><p>Fast Delivery</p></div>
+                    <div><h3>100+</h3><p>Food Choices</p></div>
+                </div>
+            </div>
 
-.header-buttons button {
-    background: #ff941f;
-    color: white;
-    border: none;
-    padding: 10px 17px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: bold;
-}
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900" alt="Delicious pizza">
+                <div class="image-tag">✨ Made with love</div>
+            </div>
+        </section>
 
-.menu-toggle {
-    display: none;
-}
+        <!-- SEARCH SECTION -->
+        <section class="search-section">
+            <input type="text" id="searchInput"
+                placeholder="Search pizza, burger, biryani...">
+            <button id="searchButton">Search</button>
+        </section>
 
-.hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 40px;
-    padding: 75px 8%;
-}
+        <!-- CATEGORY SECTION -->
+        <section class="section" id="menu">
+            <p class="tagline">WHAT ARE YOU CRAVING?</p>
+            <h2>Explore Categories</h2>
 
-.hero-content {
-    flex: 1;
-}
+            <div class="categories" id="categoryList">
+                <button class="category active" data-category="All">🍽️ All Food</button>
+                <button class="category" data-category="Pizza">🍕 Pizza</button>
+                <button class="category" data-category="Burger">🍔 Burgers</button>
+                <button class="category" data-category="Indian">🍛 Indian</button>
+                <button class="category" data-category="Dessert">🧁 Desserts</button>
+                <button class="category" data-category="Drinks">🥤 Drinks</button>
+            </div>
+        </section>
 
-.tagline {
-    color: #f28a18;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-}
+        <!-- FOOD MENU -->
+        <section class="section">
+            <p class="tagline">HANDPICKED FOR YOU</p>
+            <h2>Popular Dishes</h2>
 
-.hero h1 {
-    font-size: 65px;
-    line-height: 1.1;
-    color: #5c2e16;
-}
+            <p id="resultCount"></p>
 
-.hero h1 span {
-    color: #ff941f;
-}
+            <div class="food-grid" id="foodGrid"></div>
 
-.description {
-    margin: 20px 0;
-    color: #78695e;
-    max-width: 450px;
-}
+            <p id="emptyState" hidden>No food found!</p>
+        </section>
 
-.main-btn {
-    display: inline-block;
-    background: #ff941f;
-    color: white;
-    padding: 13px 25px;
-    border: none;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
+        <!-- OFFERS SECTION -->
+        <section class="offer-section" id="offers">
+            <div>
+                <p class="tagline">A LITTLE TREAT FOR YOU</p>
+                <h2>Good Food Deserves<br>Great Offers!</h2>
+                <p>Enjoy 20% off your first order.</p>
 
-.main-btn:hover {
-    background: #e77908;
-    transform: translateY(-2px);
-}
+                <div class="coupon">
+                    <strong>FIRST20</strong>
+                    <button id="copyCoupon">Copy Code</button>
+                </div>
+            </div>
 
-.hero-image {
-    flex: 1;
-    position: relative;
-}
+            <div class="offer-image">🎉 20% OFF</div>
+        </section>
 
-.hero-image img {
-    width: 100%;
-    height: 370px;
-    object-fit: cover;
-    border-radius: 45% 45% 25% 25%;
-}
+        <!-- FEATURES -->
+        <section class="section">
+            <p class="tagline">WHY FOODHUB?</p>
+            <h2>We Make It Easy</h2>
 
-.image-tag {
-    position: absolute;
-    top: 25px;
-    right: -10px;
-    background: white;
-    padding: 12px 18px;
-    border-radius: 20px;
-    box-shadow: 0 5px 20px #00000015;
-    font-weight: bold;
-}
-
-.stats {
-    display: flex;
-    gap: 35px;
-    margin-top: 40px;
-}
-
-.stats h3 {
-    color: #5c2e16;
-    font-size: 20px;
-}
-
-.stats p {
-    font-size: 11px;
-    color: #958477;
-}
-
-.search-section {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 15px;
-    display: flex;
-    background: white;
-    border-radius: 15px;
-    border: 1px solid #f0e1d0;
-}
-
-.search-section input {
-    flex: 1;
-    min-width: 0;
-    padding: 13px;
-    border: none;
-    outline: none;
-    font-size: 14px;
-}
-
-.search-section button {
-    background: #5c2e16;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-.section {
-    padding: 65px 8%;
-}
-
-.section h2 {
-    font-size: 32px;
-    color: #5c2e16;
-    margin-bottom: 25px;
-}
-
-.categories {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 15px;
-}
-
-.category {
-    padding: 18px 8px;
-    border: 1px solid #f0dfca;
-    background: white;
-    border-radius: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    color: #5c2e16;
-    transition: 0.3s;
-}
-
-.category:hover,
-.category.active {
-    background: #ffe0b2;
-    border-color: #ff941f;
-    transform: translateY(-3px);
-}
-
-#resultCount {
-    color: #958477;
-    font-size: 13px;
-    margin-bottom: 15px;
-}
-
-.food-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.food-card {
-    background: white;
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid #f0e5d8;
-    transition: 0.3s;
-}
-
-.food-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 25px #00000012;
-}
-
-.food-image {
-    height: 180px;
-}
-
-.food-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.food-info {
-    padding: 15px;
-}
-
-.food-info h3 {
-    font-size: 16px;
-    color: #5c2e16;
-}
-
-.food-meta {
-    display: flex;
-    justify-content: space-b
+            <div class="features">
+                <div class="feature-card">
+                    <span>🚀</span>
+                    <h3>Fast Delivery</h3>
+                    <p>Your favourite food delivered fresh and
