@@ -3,370 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FoodHub | Delicious Food</title>
+    <title>FoodHub 2.0</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div class="announcement">
-        Freshly prepared, happily delivered! Welcome to FoodHub.
-    </div>
+    <header>
+        <a href="#home" class="logo">🍊 FoodHub<span>2.0</span></a>
 
-    <!-- NAVIGATION -->
-    <header class="navbar">
-        <a href="#home" class="logo">🍊 Food<span>Hub</span></a>
-
-        <button class="menu-toggle" id="menuToggle">☰</button>
-
-        <nav id="navLinks">
+        <nav id="navbar">
             <a href="#home">Home</a>
             <a href="#menu">Menu</a>
-            <a href="#tracking">Track Order</a>
+            <a href="#offers">Offers</a>
             <a href="#reviews">Reviews</a>
         </nav>
 
-        <div class="nav-actions">
-            <button class="login-btn" id="loginOpen">👤 Login</button>
-            <a href="#cart-section" class="cart-link">
-                🛒 Cart <span id="cart-count">0</span>
-            </a>
+        <div class="header-buttons">
+            <button id="cartButton">🛒 Cart <span id="cartCount">0</span></button>
+            <button id="menuToggle" class="menu-toggle">☰</button>
         </div>
     </header>
 
     <main>
 
-        <!-- HERO SECTION -->
+        <!-- HOME SECTION -->
         <section class="hero" id="home">
             <div class="hero-content">
-                <span class="tagline">GOOD FOOD. GOOD MOOD.</span>
+                <p class="tagline">DELICIOUS FOOD, DELIVERED FAST</p>
 
-                <h1>
-                    Your cravings,<br>
-                    <span>our responsibility.</span>
-                </h1>
+                <h1>Good food.<br><span>Good mood.</span></h1>
 
-                <p>
-                    Discover delicious favourites made fresh
-                    and delivered with care. Your next happy
-                    meal is just a click away.
+                <p class="description">
+                    Discover your favourite meals from the best kitchens.
+                    Freshly prepared and delivered to your doorstep.
                 </p>
 
-                <div class="hero-buttons">
-                    <a href="#menu" class="primary-btn">
-                        Explore Menu →
-                    </a>
+                <a href="#menu" class="main-btn">Explore Menu →</a>
 
-                    <a href="#about" class="text-link">
-                        Discover FoodHub
-                    </a>
-                </div>
-
-                <div class="hero-rating">
-                    ⭐ 4.8/5 — Loved by food lovers
+                <div class="stats">
+                    <div><h3>4.8★</h3><p>Customer Rating</p></div>
+                    <div><h3>30 min</h3><p>Fast Delivery</p></div>
+                    <div><h3>100+</h3><p>Food Choices</p></div>
                 </div>
             </div>
 
             <div class="hero-image">
-                <div class="hero-circle"></div>
-
-                <img
-                    src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900"
-                    alt="Delicious pizza">
-
-                <div class="floating-card">
-                    🥗 Fresh & Tasty
-                </div>
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900" alt="Delicious pizza">
+                <div class="image-tag">✨ Made with love</div>
             </div>
         </section>
 
-        <!-- BENEFITS -->
-        <section class="benefits">
-            <div>
-                <span>🥬</span>
-                <p>
-                    <strong>Fresh Ingredients</strong>
-                    <small>Quality in every bite</small>
-                </p>
-            </div>
+        <!-- SEARCH SECTION -->
+        <section class="search-section">
+            <input type="text" id="searchInput"
+                placeholder="Search pizza, burger, biryani...">
+            <button id="searchButton">Search</button>
+        </section>
 
-            <div>
-                <span>👩‍🍳</span>
-                <p>
-                    <strong>Made with Care</strong>
-                    <small>Prepared when ordered</small>
-                </p>
-            </div>
+        <!-- CATEGORY SECTION -->
+        <section class="section" id="menu">
+            <p class="tagline">WHAT ARE YOU CRAVING?</p>
+            <h2>Explore Categories</h2>
 
-            <div>
-                <span>🛵</span>
-                <p>
-                    <strong>Quick Delivery</strong>
-                    <small>At your doorstep</small>
-                </p>
+            <div class="categories" id="categoryList">
+                <button class="category active" data-category="All">🍽️ All Food</button>
+                <button class="category" data-category="Pizza">🍕 Pizza</button>
+                <button class="category" data-category="Burger">🍔 Burgers</button>
+                <button class="category" data-category="Indian">🍛 Indian</button>
+                <button class="category" data-category="Dessert">🧁 Desserts</button>
+                <button class="category" data-category="Drinks">🥤 Drinks</button>
             </div>
         </section>
 
         <!-- FOOD MENU -->
-        <section class="menu-section section-wrap" id="menu">
+        <section class="section">
+            <p class="tagline">HANDPICKED FOR YOU</p>
+            <h2>Popular Dishes</h2>
 
-            <div class="section-heading">
-                <div>
-                    <span class="tagline">OUR MENU</span>
-                    <h2>Find your <span>favourite</span></h2>
-                    <p>Something delicious for every kind of craving.</p>
-                </div>
-
-                <div class="search-box">
-                    🔍
-                    <input
-                        type="search"
-                        id="searchInput"
-                        placeholder="Search for food..."
-                        aria-label="Search food">
-                </div>
-            </div>
-
-            <!-- CATEGORIES -->
-            <div class="categories" id="categories">
-                <button class="category-btn active" data-category="All">🍽️ All</button>
-                <button class="category-btn" data-category="Pizza">🍕 Pizza</button>
-                <button class="category-btn" data-category="Burger">🍔 Burger</button>
-                <button class="category-btn" data-category="Indian">🍛 Indian</button>
-                <button class="category-btn" data-category="Pasta">🍝 Pasta</button>
-                <button class="category-btn" data-category="Dessert">🍰 Desserts</button>
-                <button class="category-btn" data-category="Drinks">🥤 Drinks</button>
-                <button class="category-btn" data-category="Favourites">❤️ Favourites</button>
-            </div>
+            <p id="resultCount"></p>
 
             <div class="food-grid" id="foodGrid"></div>
 
-            <p id="noFood" class="empty-message hidden">
-                No food found. Try another search.
-            </p>
-
+            <p id="emptyState" hidden>No food found!</p>
         </section>
 
-        <!-- SHOPPING CART -->
-        <section class="cart-section section-wrap" id="cart-section">
-
-            <div class="section-heading">
-                <div>
-                    <span class="tagline">YOUR SELECTION</span>
-                    <h2>Your shopping <span>cart</span></h2>
-                </div>
-            </div>
-
-            <div class="cart-layout">
-
-                <div class="cart-items" id="cartItems">
-                    <p class="empty-cart">
-                        Your cart is empty. Add something delicious! 🍕
-                    </p>
-                </div>
-
-                <div class="bill-card">
-                    <h3>Bill Summary</h3>
-
-                    <div class="bill-line">
-                        <span>Subtotal</span>
-                        <strong>₹<span id="subtotal">0</span></strong>
-                    </div>
-
-                    <div class="bill-line">
-                        <span>Delivery Fee</span>
-                        <strong>₹<span id="deliveryFee">0</span></strong>
-                    </div>
-
-                    <div class="bill-line total-line">
-                        <span>Total</span>
-                        <strong>₹<span id="total">0</span></strong>
-                    </div>
-
-                    <button class="primary-btn full-btn" id="checkoutBtn">
-                        Place Demo Order →
-                    </button>
-
-                    <small class="demo-note">
-                        Demo only. No real payment will be taken.
-                    </small>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ORDER TRACKING -->
-        <section class="tracking-section section-wrap" id="tracking">
-
-            <div class="section-heading">
-                <div>
-                    <span class="tagline">WHERE IS YOUR FOOD?</span>
-                    <h2>Order <span>Tracking</span></h2>
-                    <p>Follow your latest demo order.</p>
-                </div>
-            </div>
-
-            <div class="tracking-card" id="trackingCard">
-                <div class="tracking-empty">
-                    <span>🛵</span>
-                    <h3>No active order yet</h3>
-                    <p>Place a demo order to see tracking progress here.</p>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- CUSTOMER REVIEWS -->
-        <section class="reviews-section section-wrap" id="reviews">
-
-            <div class="section-heading">
-                <div>
-                    <span class="tagline">KIND WORDS</span>
-                    <h2>What people <span>say</span></h2>
-                    <p>Reviews from our happy FoodHub community.</p>
-                </div>
-            </div>
-
-            <div class="reviews-grid" id="reviewsList"></div>
-
-            <form class="review-form" id="reviewForm">
-
-                <h3>Share Your Experience</h3>
-
-                <div class="form-row">
-                    <label>
-                        Your Name
-                        <input
-                            type="text"
-                            id="reviewName"
-                            placeholder="Enter your name"
-                            maxlength="35"
-                            required>
-                    </label>
-
-                    <label>
-                        Your Rating
-                        <select id="reviewRating">
-                            <option value="5">★★★★★ - Excellent</option>
-                            <option value="4">★★★★ - Very Good</option>
-                            <option value="3">★★★ - Good</option>
-                            <option value="2">★★ - Fair</option>
-                            <option value="1">★ - Needs Improvement</option>
-                        </select>
-                    </label>
-                </div>
-
-                <label>
-                    Your Review
-                    <textarea
-                        id="reviewText"
-                        rows="3"
-                        placeholder="Tell us what you enjoyed..."
-                        maxlength="240"
-                        required></textarea>
-                </label>
-
-                <button class="primary-btn" type="submit">
-                    Submit Review →
-                </button>
-
-                <small class="demo-note">
-                    Reviews are saved in this browser for this demo.
-                </small>
-
-            </form>
-
-        </section>
-
-        <!-- ABOUT -->
-        <section class="about-section" id="about">
+        <!-- OFFERS SECTION -->
+        <section class="offer-section" id="offers">
             <div>
-                <span class="tagline">A LITTLE ABOUT US</span>
-                <h2>
-                    Made for moments<br>
-                    worth <span>savouring.</span>
-                </h2>
+                <p class="tagline">A LITTLE TREAT FOR YOU</p>
+                <h2>Good Food Deserves<br>Great Offers!</h2>
+                <p>Enjoy 20% off your first order.</p>
+
+                <div class="coupon">
+                    <strong>FIRST20</strong>
+                    <button id="copyCoupon">Copy Code</button>
+                </div>
             </div>
 
-            <p>
-                FoodHub is a food ordering website concept
-                created to make discovering your next meal
-                simple, colourful and fun. Browse food,
-                save favourites and enjoy the experience!
-            </p>
+            <div class="offer-image">🎉 20% OFF</div>
         </section>
 
-    </main>
+        <!-- FEATURES -->
+        <section class="section">
+            <p class="tagline">WHY FOODHUB?</p>
+            <h2>We Make It Easy</h2>
 
-    <!-- FOOTER -->
-    <footer>
-        <a href="#home" class="logo">🍊 Food<span>Hub</span></a>
-        <p>Delicious Food, Happy Mood.</p>
-        <small>© 2026 FoodHub. Student Project Demo.</small>
-    </footer>
-
-    <!-- LOGIN MODAL -->
-    <div class="modal-backdrop hidden" id="loginModal">
-
-        <div class="modal-card">
-
-            <button class="modal-close" id="loginClose">×</button>
-
-            <span class="modal-emoji">👋</span>
-
-            <h2>Welcome to FoodHub</h2>
-
-            <p class="modal-subtitle">
-                Sign in to personalise your food experience.
-            </p>
-
-            <form id="loginForm">
-
-                <label>
-                    Your Name
-                    <input
-                        type="text"
-                        id="loginName"
-                        placeholder="Enter your name"
-                        maxlength="40"
-                        required>
-                </label>
-
-                <label>
-                    Email Address
-                    <input
-                        type="email"
-                        id="loginEmail"
-                        placeholder="you@example.com"
-                        required>
-                </label>
-
-                <label>
-                    Password
-                    <input
-                        type="password"
-                        id="loginPassword"
-                        placeholder="Demo password"
-                        minlength="4"
-                        required>
-                </label>
-
-                <button class="primary-btn full-btn" type="submit">
-                    Continue
-                </button>
-
-            </form>
-
-            <small class="demo-note">
-                Demo login only. Do not enter a real password.
-            </small>
-
-        </div>
-    </div>
-
-    <div class="toast" id="toast"></div>
-
-    <script src="script.js"></script>
-
-</body>
-</html>
+            <div class="features">
+                <div class="feature-card">
+                    <span>🚀</span>
+                    <h3>Fast Delivery</h3>
+                    <p>Your favourite food delivered fresh and
