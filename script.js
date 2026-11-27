@@ -143,7 +143,3 @@ let reviews = JSON.parse(
     }
 ];
 
-let activeCategory = "All";
-
-let currentOrder = JSON.parse(
-    localStorage.getItem("foodhub-order") || "nul
